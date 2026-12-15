@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Nodini — Procedural Node Studio</title>
+<link rel="stylesheet" href="styles.css" />
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
+</head>
+<body>
+<div id="app">
+
+  <header id="topbar">
+    <div class="brand"><span class="logo">◈</span> NODINI</div>
+
+    <div class="group">
+      <button id="btnPlay" class="btn primary" title="Play / Pause (Space)">⏸ Pause</button>
+      <button id="btnReset" class="btn" title="Reset all solver state">↺ Reset Sim</button>
+      <span class="timecode" id="timecode">0.00s</span>
+      <span class="fps" id="fps">– fps</span>
+    </div>
+
+    <div class="group">
+      <button id="btnFit" class="btn" title="Frame geometry">⌖ Frame</button>
+      <button id="btnWire" class="btn" title="Wireframe">▦ Wire</button>
+      <button id="btnPoints" class="btn" title="Show points">• Points</button>
+      <button id="btnGrid" class="btn" title="Toggle grid">▩ Grid</button>
+    </div>
+
+    <div class="group">
+      <button id="btnSave" class="btn">💾 Save</button>
+      <button id="btnLoad" class="btn">📂 Load</button>
+      <button id="btnExport" class="btn">⤓ Export</button>
+      <button id="btnClear" class="btn danger">✕ Clear</button>
+    </div>
+  </header>
+
+  <aside id="palette">
+    <div class="panel-title">Node Palette</div>
+    <div id="paletteList"></div>
+    <div class="palette-help">
+      <div><b>RMB</b> on graph → add node</div>
+      <div><b>Drag</b> output ● → input ● to connect</div>
+      <div><b>RMB / Shift+click</b> connected input → disconnect</div>
+      <div><b>MMB / Alt+drag</b> → pan</div>
+      <div><b>Wheel</b> → zoom</div>
+      <div><b>Del</b> → delete selected node</div>
+    </div>
+  </aside>
+
+  <main id="viewport">
+    <div id="statusbar"><span id="statusText">Ready</span></div>
+  </main>
+
+  <aside id="params">
+    <div class="panel-title">Parameters</div>
+    <div id="paramBody"></div>
+  </aside>
+
+  <section id="graph">
+    <div class="panel-title floating">Node Graph</div>
+    <canvas id="graphCanvas"></canvas>
+  </section>
+
+</div>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

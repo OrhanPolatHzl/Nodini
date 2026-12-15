@@ -1,0 +1,9 @@
+{
+  "name": "nodini-procedural-node-studio",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "serve": "python -m http.server 8000",
+    "test": "node tests/node_graph.test.js"
+  }
+}
